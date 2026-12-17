@@ -6,7 +6,7 @@ tags: [webmcp, browser-agent, collaboration, hatwiki]
 status: stable
 generated:
   by: codex/gpt-5
-  at: 2026-09-04T06:12:20Z
+  at: 2026-09-10T04:24:23Z
 ---
 
 # WebMCP 知識庫
@@ -25,6 +25,7 @@ WebMCP 讓網站透過標準 API 向瀏覽器中的 AI Agent 提供工具，使�
 
 - [WebMCP](concepts/webmcp.md)：Web 標準草案，讓網站向 Agent 註冊工具
 - [Tool Registration](concepts/tool-registration.md)：網站如何宣告可供 Agent 呼叫的工具
+- [FrameCue 靜態字幕匯出](concepts/framecue-static-subtitle-export.md)：以瀏覽器內狀態與匯出按鈕組成不需後端的 WebMCP 字幕工作流
 - [Agent Session 與身分](concepts/agent-session-identity.md)：Agent 如何繼承瀏覽器登入狀態
 - [人機協作模式](concepts/human-agent-collaboration.md)：人與 Agent 在同一介面中的分工
 

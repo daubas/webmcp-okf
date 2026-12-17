@@ -6,7 +6,7 @@ tags: [hatwiki, webmcp, git, shared-memory]
 status: stable
 generated:
   by: codex/gpt-5
-  at: 2026-09-04T06:12:20Z
+  at: 2026-09-10T06:27:38Z
 sources:
   - id: hatwiki-readme
     resource: https://github.com/daubas/hatwiki/blob/main/README.md
@@ -39,7 +39,7 @@ GitHub 登入後，提交者還必須明確聲明有權把提交內容公開到 
 在這個邊界內，使用者可以：
 
 - 為一個既有公開頁面加入一份 plain-text 私密來源。來源本文、雜湊與 owner-scoped task state 留在私有 D1；公開頁面最多留下不可取得的來源引用。[^source-ingestion-contract]
-- 編輯既有公開頁面。來源若被採用，提交的 Markdown 必須帶有來源引用與必要的 WikiLinks；目前流程只更新既有頁面，不建立新頁。
+- 編輯既有公開頁面。來源若被採用，提交的 Markdown 必須帶有來源引用與必要的 WikiLinks；目前流程只更新既有頁面，不建立新頁。branch-based 模式啟用後，一般候選會先提交到貢獻者 branch，再由維護流程選入公開版本。
 
 ## Git 與發布成功條件
 
@@ -50,6 +50,12 @@ GitHub App 代表使用者提交 Git commit，並保留可稽核的使用者、�
 3. 公開 R2 寫入後讀回頁面，內容與該 commit 一致。
 
 任何中途狀態、過期 base 或讀回不一致都不是完成的公開變更。公開讀取面之後回報的是衍生的 `r2-*` snapshot revision，不是 Git commit SHA。
+
+## Branch-based 推定共識
+
+HatWiki 可以把正式網址固定指向一條受控的 `wiki-live` branch。GitHub 登入者或其 Agent 先把候選內容提交到 `contrib/<github-user>/<topic>` branch；格式、來源、WikiLink、隱私與建置檢查通過後，Maintenance Agent 再決定是否更新 `wiki-live`。正式網址因此顯示目前的推定共識，而不是任意最後 push 的 branch。
+
+`wiki-live` 的公開版本應顯示 branch、commit、檢查時間及「尚未 merge main」狀態。其他候選 branch 透過 PR 或隔離 Preview 比較；完成巡查後，已採用的 live 變更再合併回 `main`。這是下一階段架構，現行 production 仍讀取 `main`，不能把尚未實作的 branch promotion 當成目前功能。
 
 ## 跨 session 的共享記憶
 

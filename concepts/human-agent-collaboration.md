@@ -2,6 +2,9 @@
 type: Concept
 title: 人機協作模式
 description: 人與 Agent 在同一個 WebMCP 網站中的分工與互動模式。
+generated:
+  by: codex/gpt-5
+  at: 2026-09-10T06:27:38Z
 tags: [webmcp, collaboration, human-agent]
 ---
 
@@ -25,9 +28,14 @@ Agent 透過 WebMCP 提出修改建議（例如編輯 Wiki 頁面），網站在
 
 Agent 直接透過 WebMCP 執行寫入操作，但所有變更都留下 Git commit 等可追查紀錄。人事後透過版本歷史檢查和還原。
 
+### 4. Branch 推定共識
+
+Agent 或使用者先把候選內容提交到 `contrib/<github-user>/<topic>` branch。自動檢查與 Maintenance Agent 巡查後，選定的內容進入受控 `wiki-live` branch，正式網址先展示這個推定共識；已採用的 live 變更之後再合併回 `main`。最後更新的 branch 不等於共識，其他候選仍保留給 PR 或隔離 Preview 比較。
+
 ## 設計原則
 
 - 人與 Agent 看到同一份資料狀態。
 - 高風險操作（刪除、發布、變更權限）保留給人類確認。
 - Agent 的操作紀錄可追查、可還原。
 - 未登入使用者（含匿名 Agent）只能使用唯讀工具。
+- 正式網址只追蹤受控的 live ref，並顯示 branch、commit、檢查與推定狀態。

@@ -6,7 +6,7 @@ tags: [hatwiki, shared-memory, agents, git, wikilinks]
 status: stable
 generated:
   by: codex/gpt-5
-  at: 2026-09-04T06:12:20Z
+  at: 2026-09-10T06:27:38Z
 sources:
   - id: hatwiki-readme
     resource: https://github.com/daubas/hatwiki/blob/main/README.md
@@ -28,8 +28,12 @@ sources:
 ## 三個持久層
 
 1. **公開 Wiki**：提供頁面內容、來源引用、revision，以及由頁面連結推導出的 WikiLinks 與 backlinks。匿名網站和匿名 WebMCP 都從這個公開投影讀取。[^public-read-contract]
-2. **Git 歷史**：是 Wiki 知識的 canonical 狀態；commit 保存修改內容和可稽核歸因。R2 是公開讀取用的投影，不是另一份 canonical Wiki。
+2. **Git 歷史**：是 Wiki 知識的 canonical 狀態；commit 保存修改內容和可稽核歸因。branch-based 模式會把候選保留在 `contrib/<github-user>/<topic>`，把目前公開的推定共識放在受控 `wiki-live`，再把採用結果合併回 `main`。R2 是公開讀取用的投影，不是另一份 canonical Wiki。
 3. **WikiLinks 與標準 Markdown links**：把頁面之間的關係留下來，讓新的 session 能從一頁走到相關概念，而不是只依賴搜尋結果。
+
+## 推定共識的讀取邊界
+
+正式網址與匿名 WebMCP 預設讀取 `wiki-live` 的公開投影；頁面應同時標示 branch、commit 與目前尚未合併回 `main` 的狀態。候選 branch 不會因為最後更新就自動取代 live，必須經過格式、來源、隱私、連結與衝突檢查，再由 Maintenance Agent 選入。這讓新的 session 讀到的是可追溯的共同版本，而不是某一個 Agent 的私人草稿。
 
 ## 新 session 如何接續
 

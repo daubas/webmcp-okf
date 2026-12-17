@@ -2,6 +2,9 @@
 type: Method
 title: WebMCP 權限設計模式
 description: 處理 WebMCP 工具讀寫權限與授權的常見模式。
+generated:
+  by: codex/gpt-5
+  at: 2026-09-10T06:27:38Z
 tags: [webmcp, permissions, security, patterns]
 ---
 
@@ -42,3 +45,15 @@ tags: [webmcp, permissions, security, patterns]
 ## 與 GitHub 的整合
 
 詳見 [WebMCP 與 GitHub 身分整合](webmcp-github-identity.md)。
+
+## Branch-based 推定共識
+
+若正式網址要先展示尚未合併回 `main` 的候選內容，應使用受控的 `wiki-live` ref，而不是直接追蹤最後更新的 contributor branch：
+
+- GitHub 登入者或其 Agent 寫入 `contrib/<github-user>/<topic>`。
+- CI 先檢查 OKF、WikiLink、隱私與建置結果。
+- Maintenance Agent 選定可公開的版本並更新 `wiki-live`。
+- 正式網站與匿名 WebMCP 只讀取 `wiki-live` 的 allowlist 投影。
+- 已採用的 live 變更之後才合併回 `main`，並保留可回滾 commit。
+
+`wiki-live` 的更新權限必須在伺服器端或 GitHub branch protection 控制；不能由工具參數或前端自行指定。
